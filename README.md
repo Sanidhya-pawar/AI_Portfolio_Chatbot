@@ -1,6 +1,4 @@
-from pathlib import Path
 
-readme = r'''# 🚀 HireMe AI
 
 ### An AI-Powered Resume Assistant Built with FastAPI and Groq
 
@@ -259,7 +257,5 @@ Suggestions, feedback, and contributions are welcome!
 ---
 
 **HireMe AI — Making Resume Information Easier to Explore with AI.** 🚀
-'''
-path = Path("/mnt/data/README.md")
-path.write_text(readme, encoding="utf-8")
-print(f"Created {path} ({path.stat().st_size} bytes)")
+
+
