@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#15164d" />
+<title>HireMe AI — Candidate Portfolio</title>
+<style>
+:root{--glass:rgba(20,28,75,.48);--line:rgba(255,255,255,.18);--white:#f8f9ff;--muted:#c8d2f4;--accent:#8edbff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden;background:#071b5c}
+.wallpaper{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 18% 28%,#7949d9 0,transparent 34%),radial-gradient(ellipse at 72% 30%,#126bd0 0,transparent 38%),radial-gradient(ellipse at 75% 90%,#627fe0 0,transparent 34%),linear-gradient(132deg,#31218c 0%,#063c9a 48%,#06194f 100%)}
+.wallpaper:before{content:"";position:absolute;inset:-20%;background:linear-gradient(135deg,transparent 42%,rgba(255,255,255,.24) 42.2%,transparent 42.7%),radial-gradient(ellipse at 75% 42%,rgba(0,0,0,.25),transparent 45%);filter:blur(2px)}
+.menu{height:58px;position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:24px;padding:0 22px;background:rgba(19,20,75,.56);backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.12)}
+.brand{font-size:23px;font-weight:800}.brandname{font-weight:700;font-size:14px;white-space:nowrap}.nav{display:flex;gap:22px}.nav a{color:#f3f5ff;text-decoration:none;font-size:14px;opacity:.9}.nav a:hover{color:var(--accent)}.menuright{margin-left:auto;display:flex;align-items:center;gap:17px;color:#e8edff;font-size:13px}.statusdot{width:8px;height:8px;border-radius:50%;background:#6df0bd;box-shadow:0 0 12px #6df0bd}
+.desktop{padding:82px 32px 130px;min-height:100vh;display:grid;grid-template-columns:140px 140px 1fr;grid-auto-rows:160px;gap:14px 28px;align-content:start}
+.shortcut{width:112px;min-height:126px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:8px;border-radius:12px;color:white;text-decoration:none;text-align:center;font-size:13px;font-weight:600;text-shadow:0 2px 8px #07143e;cursor:pointer;border:1px solid transparent;background:transparent}
+.shortcut:hover,.shortcut:focus-visible{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.2);outline:none}
+.folder{width:68px;height:54px;position:relative;margin-top:6px;border-radius:7px 8px 9px 9px;background:linear-gradient(180deg,#80e0ff,#22a6e8 72%,#1688d5);box-shadow:inset 0 2px 5px #d5f8ff,0 8px 17px #06194b66}
+.folder:before{content:"";position:absolute;top:-8px;left:2px;width:29px;height:12px;border-radius:6px 6px 0 0;background:#70d7fa}
+.pdficon{width:53px;height:67px;margin-top:0;background:linear-gradient(135deg,#fff,#dce7ff);border-radius:4px 10px 4px 4px;color:#29365d;display:grid;place-items:center;font-size:12px;font-weight:900;box-shadow:0 7px 18px #06194b66;position:relative}
+.pdficon:after{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 14px 14px 0;border-color:transparent #9eb6e7 transparent transparent}
+.hero{grid-column:3;grid-row:1 / span 4;align-self:center;justify-self:center;text-align:center;width:min(780px,90%);margin-top:-5px}
+.eyebrow{font-size:clamp(18px,2vw,28px);font-weight:400;letter-spacing:.02em;color:#e9f1ff;margin-bottom:28px}
+.hero h1{font-size:clamp(68px,10vw,142px);line-height:.92;margin:0;font-weight:950;letter-spacing:-.075em;text-transform:uppercase;text-shadow:0 8px 30px #06194b66}
+.hero h1 span{display:block;font-size:.36em;letter-spacing:.12em;font-weight:650;margin-bottom:17px}
+.hero p{font-size:15px;color:#e1e9ff;line-height:1.7;max-width:520px;margin:28px auto 0}
+.dockwrap{position:fixed;z-index:15;bottom:22px;left:50%;transform:translateX(-50%);padding:9px;border-radius:24px;background:rgba(215,229,255,.19);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 40px #07143e55;backdrop-filter:blur(24px)}
+.dock{display:flex;align-items:center;gap:10px}.dockitem{width:58px;height:58px;border-radius:15px;border:1px solid rgba(255,255,255,.45);background:linear-gradient(145deg,#fff,#cbdcff);color:#17346b;display:grid;place-items:center;font-size:25px;cursor:pointer;box-shadow:0 4px 10px #07143e44;transition:.18s}.dockitem:hover{transform:translateY(-7px) scale(1.06)}.askbtn{height:58px;padding:0 24px;border:1px solid rgba(255,255,255,.5);border-radius:15px;background:linear-gradient(145deg,#f5f8ff,#c9d9f8);color:#17264d;font-weight:750;display:flex;align-items:center;gap:12px;cursor:pointer}.spark{font-size:25px;color:#147bd8}
+.window{position:fixed;z-index:30;right:28px;bottom:112px;width:min(440px,calc(100vw - 28px));height:min(620px,calc(100vh - 150px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:rgba(11,22,61,.88);box-shadow:0 25px 80px #020b2e99;backdrop-filter:blur(28px)}
+.window.open{display:flex;animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.windowhead{height:58px;flex:none;display:flex;align-items:center;padding:0 17px;border-bottom:1px solid var(--line);gap:9px}.traffic{display:flex;gap:6px}.traffic i{width:10px;height:10px;border-radius:50%;background:#ff6d6d}.traffic i:nth-child(2){background:#ffd166}.traffic i:nth-child(3){background:#62d69b}.windowtitle{font-size:13px;font-weight:750;margin-left:8px}.close{margin-left:auto;border:0;background:transparent;color:#fff;font-size:23px;cursor:pointer}
+.chatintro{padding:17px 18px 10px;color:var(--muted);font-size:13px;line-height:1.5}.suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px}.chip{border:1px solid #9bb7f555;background:#ffffff0d;color:#eaf1ff;border-radius:99px;padding:7px 10px;font-size:11px;cursor:pointer}.chip:hover{background:#ffffff20}
+.messages{flex:1;overflow:auto;padding:10px 16px 16px;display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.msg.bot{align-self:flex-start;background:#ffffff13;border:1px solid #ffffff12;color:#f4f6ff;border-bottom-left-radius:5px}.msg.user{align-self:flex-end;background:linear-gradient(135deg,#248ad7,#526de0);color:white;border-bottom-right-radius:5px}.typing{color:#a9c8ef;font-size:12px;padding:0 17px 8px;display:none}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#07143d55}.composer input{min-width:0;flex:1;background:#ffffff12;border:1px solid #ffffff25;border-radius:12px;padding:12px;color:#fff;outline:none;font:inherit;font-size:13px}.composer input:focus{border-color:#8edbff}.composer input::placeholder{color:#aab8dc}.send{border:0;border-radius:12px;padding:0 16px;background:#8edbff;color:#102653;font-weight:800;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}
+.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:40;padding:10px 15px;border-radius:12px;background:#111d4ddd;border:1px solid #ffffff30;color:#fff;font-size:12px;display:none}
+@media(max-width:850px){.desktop{grid-template-columns:90px 90px 1fr;padding:78px 10px 125px;gap:5px}.shortcut{width:84px;font-size:11px}.folder{transform:scale(.82)}.hero{grid-column:1/-1;grid-row:5;align-self:start;margin:5px auto 30px;width:95%}.desktop{grid-auto-rows:118px}.menuright{display:none}.nav{margin-left:auto;gap:13px}.nav a{font-size:12px}.hero h1{font-size:clamp(62px,17vw,100px)}.hero p{font-size:13px}.dockwrap{bottom:12px}.dockitem{width:47px;height:47px;font-size:21px}.askbtn{height:47px;padding:0 15px}.window{right:14px;bottom:88px}}
+@media(max-width:420px){.menu{padding:0 12px;gap:10px}.brandname{font-size:12px}.nav{gap:10px}.nav a{font-size:11px}.desktop{grid-template-columns:78px 78px}.shortcut{width:74px}.dock{gap:6px}.dockitem{width:42px;height:42px}.askbtn{height:42px;padding:0 11px;font-size:12px}.window{width:calc(100vw - 20px);right:10px}}
+</style>
+</head>
+<body>
+<div class="wallpaper"></div>
+<header class="menu">
+  <div class="brand">✦</div><div class="brandname">HireMe AI Portfolio</div>
+  <nav class="nav"><a href="#home">Home</a><a href="#projects" id="projectsLink">Projects</a><a href="#contact" id="contactLink">Contact</a><a href="/hiremeai-resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+  <div class="menuright"><span class="statusdot"></span><span>AI assistant online</span><span id="clock">--:--</span></div>
+</header>
+
+<main class="desktop" id="home">
+  <button class="shortcut" id="aboutShortcut"><span class="folder"></span><span>About Me</span></button>
+  <a class="shortcut" href="/hiremeai-resume.pdf" target="_blank" rel="noopener"><span class="pdficon">PDF</span><span>Resume.pdf</span></a>
+  <button class="shortcut" id="projectsShortcut"><span class="folder"></span><span>Projects</span></button>
+  <button class="shortcut" id="skillsShortcut"><span class="folder"></span><span>Skills</span></button>
+  <button class="shortcut" id="experienceShortcut"><span class="folder"></span><span>Experience</span></button>
+  <button class="shortcut" id="contactShortcut"><span class="folder"></span><span>Contact</span></button>
+
+  <section class="hero">
+    <div class="eyebrow">Hello, welcome to my</div>
+    <h1><span>AI-powered candidate profile</span>PORTFOLIO</h1>
+    <p>Explore my resume, discover my work, and ask questions directly. This portfolio is powered by an AI assistant that answers using the candidate's resume.</p>
+  </section>
+</main>
+
+<div class="dockwrap"><div class="dock">
+  <button class="dockitem" title="Home" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂</button>
+  <button class="dockitem" title="Resume" onclick="window.open('/hiremeai-resume.pdf','_blank')">▤</button>
+  <button class="dockitem" title="Projects" id="dockProjects">▦</button>
+  <button class="dockitem" title="About" id="dockAbout">◉</button>
+  <button class="askbtn" id="openChat"><span class="spark">✦</span> Ask Me</button>
+</div></div>
+
+<section class="window" id="chatWindow" aria-label="Ask the candidate">
+  <div class="windowhead"><div class="traffic"><i></i><i></i><i></i></div><div class="windowtitle">Ask Me · AI Resume Assistant</div><button class="close" id="closeChat" aria-label="Close chat">×</button></div>
+  <div class="chatintro">Hi! Ask me about the candidate's skills, projects, education, or experience. Answers are generated from the resume provided to the backend.</div>
+  <div class="suggestions">
+    <button class="chip">Tell me about yourself.</button><button class="chip">What are your key skills?</button><button class="chip">Describe your projects.</button><button class="chip">What experience do you have?</button>
+  </div>
+  <div class="messages" id="messages"><div class="msg bot">Hello! I'm ready for your questions. What would you like to know about the candidate?</div></div>
+  <div class="typing" id="typing">Thinking…</div>
+  <form class="composer" id="chatForm"><input id="question" autocomplete="off" placeholder="Ask a question about the candidate…" required /><button class="send" id="sendBtn" type="submit">Send ↗</button></form>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL = "/chat"; // Same-origin FastAPI endpoint. Change this only if your API runs on another host/port.
+const chatWindow=document.getElementById("chatWindow"), messages=document.getElementById("messages"), questionInput=document.getElementById("question"), sendBtn=document.getElementById("sendBtn"), typing=document.getElementById("typing");
+function openChat(){chatWindow.classList.add("open");setTimeout(()=>questionInput.focus(),100)}
+function closeChat(){chatWindow.classList.remove("open")}
+document.getElementById("openChat").addEventListener("click",openChat);
+document.getElementById("closeChat").addEventListener("click",closeChat);
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{questionInput.value=b.textContent;questionInput.focus()}));
+function addMessage(text,who){const el=document.createElement("div");el.className="msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+function toast(text){const t=document.getElementById("toast");t.textContent=text;t.style.display="block";clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.style.display="none",3200)}
+document.getElementById("chatForm").addEventListener("submit",async e=>{
+ e.preventDefault();const q=questionInput.value.trim();if(!q)return;
+ addMessage(q,"user");questionInput.value="";sendBtn.disabled=true;typing.style.display="block";
+ try{
+  const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q})});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.detail||data.error||`Request failed (${res.status})`);
+  const answer=data.answer??data.amswer??data.response;
+  if(typeof answer!=="string"||!answer.trim())throw new Error("The API response did not contain an answer. Check the /chat response in FastAPI.");
+  addMessage(answer,"bot");
+ }catch(err){addMessage("Sorry, I couldn't get a response. "+err.message,"bot");}
+ finally{typing.style.display="none";sendBtn.disabled=false;questionInput.focus()}
+});
+function askWith(prompt){openChat();questionInput.value=prompt;document.getElementById("chatForm").requestSubmit()}
+const prompts={
+ about:"Tell me about yourself.",
+ projects:"Describe your projects and your role in them.",
+ skills:"What are your key technical and professional skills?",
+ experience:"Summarize your work experience and internships.",
+ contact:"What contact information is available on the resume?"
+};
+document.getElementById("aboutShortcut").onclick=()=>askWith(prompts.about);
+document.getElementById("projectsShortcut").onclick=()=>askWith(prompts.projects);
+document.getElementById("skillsShortcut").onclick=()=>askWith(prompts.skills);
+document.getElementById("experienceShortcut").onclick=()=>askWith(prompts.experience);
+document.getElementById("contactShortcut").onclick=()=>askWith(prompts.contact);
+document.getElementById("dockProjects").onclick=()=>askWith(prompts.projects);
+document.getElementById("dockAbout").onclick=()=>askWith(prompts.about);
+document.getElementById("projectsLink").onclick=e=>{e.preventDefault();askWith(prompts.projects)};
+document.getElementById("contactLink").onclick=e=>{e.preventDefault();askWith(prompts.contact)};
+function updateClock(){document.getElementById("clock").textContent=new Intl.DateTimeFormat([], {weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date())}
+updateClock();setInterval(updateClock,30000);
+</script>
+</body>
+</html>
